@@ -1,0 +1,228 @@
+* { box-sizing: border-box; }
+
+:root {
+  --blue: #3b5bdb;
+  --blue-hover: #2f4ac0;
+  --red: #c92a2a;
+  --red-hover: #a61e1e;
+  --gray: #868e96;
+  --border: #e9ecef;
+  --text: #212529;
+  --muted: #495057;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+/* ---------- Halaman daftar ---------- */
+.container {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.page-header h1 { margin: 0; font-size: 32px; }
+
+.table-wrap { overflow-x: auto; }
+
+.todo-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.todo-table th {
+  text-align: left;
+  padding: 10px 8px;
+  font-weight: 700;
+}
+
+.todo-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-table tbody tr:hover { background: #f8f9fa; }
+
+.title-cell {
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.center { text-align: center !important; }
+.actions { white-space: nowrap; }
+.actions .icon-btn + .icon-btn { margin-left: 8px; }
+
+.empty { color: var(--muted); padding: 24px 0; }
+
+/* ---------- Tombol ---------- */
+.btn, .icon-btn {
+  border: none;
+  border-radius: 4px;
+  color: #fff;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.15s;
+}
+
+.btn { padding: 8px 16px; }
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.btn-blue { background: var(--blue); }
+.btn-blue:hover { background: var(--blue-hover); }
+.btn-red { background: var(--red); }
+.btn-red:hover { background: var(--red-hover); }
+.btn-gray { background: var(--gray); }
+.btn-gray:hover { background: #6c757d; }
+
+/* ---------- Modal ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 10;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px 24px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.modal-title {
+  text-align: center;
+  margin: 0 0 12px;
+  font-size: 18px;
+}
+
+.modal label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 10px 0 4px;
+}
+
+.modal input,
+.modal textarea,
+.modal select {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid #bac8ff;
+  border-radius: 4px;
+  font: inherit;
+  font-size: 14px;
+}
+
+.modal input:focus,
+.modal textarea:focus,
+.modal select:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: -1px;
+}
+
+.modal .invalid { border-color: var(--red); }
+.error { color: var(--red); font-size: 12px; }
+
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.modal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.confirm-msg { text-align: center; color: var(--muted); }
+
+/* ---------- Halaman detail ---------- */
+.center-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 32px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.detail-card h3 { margin: 10px 0 2px; font-size: 16px; }
+.detail-card h3:first-child { margin-top: 0; }
+.detail-card p { margin: 0; font-size: 14px; }
+
+.desc-box {
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 8px;
+  min-height: 80px;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.detail-actions { display: flex; gap: 8px; margin-top: 14px; }
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: slide-in 0.2s ease-out;
+  z-index: 20;
+}
+
+.toast-success { background: #2b8a3e; }
+.toast-error { background: var(--red); }
+
+@keyframes slide-in {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .detail-card { grid-template-columns: 1fr; gap: 8px; }
+  .page-header h1 { font-size: 24px; }
+}
